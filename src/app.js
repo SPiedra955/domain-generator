@@ -6,17 +6,17 @@ import "./assets/img/4geeks.ico";
 
 window.onload = function () {
   //write your code here
-  function domainGenerator(arr1, arr2, arr3, arr4) {
+  function domainGenerator(pronouns, adjectives, nouns, extensions) {
     let str = "";
-    arr1.forEach((elementArr1) => {
-      arr2.forEach((elementArr2) => {
-        arr3.forEach((elementArr3) => {
-          arr4.forEach((elementArr4) => {
-            if (elementArr3.slice(-2) === "es") {
-              let hack = elementArr3.slice(0, -2);
-              str += `${elementArr1}${elementArr2}${hack}.es\n`;
+    pronouns.forEach((pronoun) => {
+      adjectives.forEach((adjective) => {
+        nouns.forEach((noun) => {
+          extensions.forEach((extension) => {
+            if (extension.slice(-2) === "es") {
+              let hack = extension.slice(0, -2);
+              str += `${pronoun}${adjective}${hack}.es\n`;
             } else {
-              str += `${elementArr1}${elementArr2}${elementArr3}.${elementArr4}\n`;
+              str += `${pronoun}${adjective}${noun}.${extension}\n`;
             }
           });
         });
@@ -24,9 +24,9 @@ window.onload = function () {
     });
     return str;
   }
-  let pronoun = ["the", "our"];
-  let adj = ["great", "big"];
-  let noun = ["jogger", "racoon", "puedes", "games"];
+  let pronouns = ["the", "our"];
+  let adjectives = ["great", "big"];
+  let nouns = ["jogger", "racoon", "puedes", "games"];
   let extensions = ["com", "net", "us", "io"];
-  console.log(domainGenerator(pronoun, adj, noun, extensions));
+  console.log(domainGenerator(pronouns, adjectives, nouns, extensions));
 };
